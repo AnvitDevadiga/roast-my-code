@@ -8,7 +8,7 @@ export function adminConfigured() {
   return Boolean(process.env.FLAGSMITH_ADMIN_KEY?.trim());
 }
 
-export async function admin(path: string, init: RequestInit = {}) {
+export async function admin<T = unknown>(path: string, init: RequestInit = {}) {
   const res = await fetch(`${BASE}/${path}`, {
     ...init,
     cache: "no-store",
@@ -19,7 +19,9 @@ export async function admin(path: string, init: RequestInit = {}) {
     },
   });
   const text = await res.text();
-  let json: unknown = null;
-  try { json = JSON.parse(text); } catch {}
-  return { ok: res.ok, status: res.status, json: json as any, text };
+  let json: T | null = null;
+  try {
+    json = JSON.parse(text) as T;
+  } catch {}
+  return { ok: res.ok, status: res.status, json, text };
 }

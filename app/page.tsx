@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const SAMPLE = `function getUser(id) {
   var user = null;
@@ -43,11 +44,14 @@ export default function Home() {
       if (!res.ok || !res.body) throw new Error(await res.text());
       const reader = res.body.getReader();
       const dec = new TextDecoder();
+      let got = false;
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
+        got = true;
         setOut((o) => o + dec.decode(value, { stream: true }));
       }
+      if (!got) throw new Error("The reviewer went quiet. Please try again.");
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -56,7 +60,12 @@ export default function Home() {
   }
 
   async function copy() {
-    try { await navigator.clipboard.writeText(out); } catch {}
+    try {
+      await navigator.clipboard.writeText(out);
+    } catch {
+      setErr("Couldn't access your clipboard. Select the text and copy it manually.");
+      return;
+    }
     setCopied(true);
     fetch("/api/track", {
       method: "POST",
@@ -80,6 +89,7 @@ export default function Home() {
         onChange={(e) => setCode(e.target.value)}
         maxLength={3000}
         rows={9}
+        aria-label="Code to review"
         spellCheck={false}
         className="w-full rounded-lg border border-zinc-700 bg-zinc-900 p-3 font-mono text-sm outline-none focus:border-orange-400"
       />
@@ -90,9 +100,13 @@ export default function Home() {
       >
         {busy ? "Reviewing…" : "Review my code"}
       </button>
-      {err && <p className="rounded-lg bg-red-950 p-3 text-sm text-red-300">{err}</p>}
+      {err && (
+        <p role="alert" className="rounded-lg bg-red-950 p-3 text-sm text-red-300">
+          {err}
+        </p>
+      )}
       {out && (
-        <section className="rounded-lg border border-zinc-800 bg-zinc-900 p-4">
+        <section aria-live="polite" className="rounded-lg border border-zinc-800 bg-zinc-900 p-4">
           <p className="whitespace-pre-wrap text-sm leading-relaxed">{out}</p>
           {!busy && (
             <button
@@ -105,7 +119,7 @@ export default function Home() {
         </section>
       )}
       <footer className="text-xs text-zinc-500">
-        <a href="/results" className="underline">See the live experiment →</a>
+        <Link href="/results" className="underline">See the live experiment →</Link>
       </footer>
     </main>
   );

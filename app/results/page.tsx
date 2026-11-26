@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type V = { key: string; users: number; conversions: number; rate: number; lift?: number; ciLow?: number; ciHigh?: number; winProbability?: number };
 type R = { asOf: string; status: string; decision: string | null; hypothesis: string; variants: V[]; error?: string };
@@ -23,12 +24,14 @@ export default function Results() {
   async function ship(winner: string) {
     const passphrase = prompt("Owner passphrase to approve rollout:");
     if (!passphrase) return;
+    setMsg("");
     const res = await fetch("/api/ship", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ passphrase, winner }),
     });
     setMsg(res.ok ? "Shipped! The flag now serves the winner to everyone." : await res.text());
+    if (res.ok) setTimeout(() => location.reload(), 1500);
   }
 
   const challenger = r?.variants.find((v) => v.winProbability !== undefined);
@@ -36,7 +39,7 @@ export default function Results() {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-12">
-      <a href="/" className="text-sm text-zinc-500 underline">← back to the app</a>
+      <Link href="/" className="text-sm text-zinc-500 underline">← back to the app</Link>
       <h1 className="text-3xl font-bold tracking-tight">Live experiment ⚔️</h1>
       {!r && <p className="text-zinc-500">Loading…</p>}
       {r?.error && <p className="rounded-lg bg-red-950 p-3 text-sm text-red-300">{r.error}</p>}

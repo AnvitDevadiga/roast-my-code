@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const title = "Roast My Code: a live A/B test of AI code reviewers";
+const description =
+  "Paste code, get a review. Flagsmith Experimentation is testing whether you prefer a kind mentor or a savage roast, live.";
+
 export const metadata: Metadata = {
-  title: "Toggle War",
-  description: "A real A/B test of a signup form, run with Flagsmith Experimentation.",
+  metadataBase: new URL("https://toggle-war.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
