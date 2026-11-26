@@ -9,6 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/groq": "^4.0.88",
+    "@flagsmith/flagsmith": "^12.6.0",
+    "@flagsmith/nodejs": "^9.5.0",
+    "ai": "^7.0.183",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
