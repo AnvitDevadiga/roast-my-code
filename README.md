@@ -1,4 +1,4 @@
-# Roast My Code 🔥 — a Flagsmith Experimentation project
+# Toggle War: Roast My Code 🔥, a Flagsmith Experimentation project
 
 **Live app:** https://toggle-war.vercel.app · **Live experiment:** https://toggle-war.vercel.app/results
 
@@ -37,7 +37,7 @@ The flag, metric and experiment were created with the Flagsmith CLI and API (see
 
 ## About the data (honest disclosure)
 
-- Visitors to the live site are real people.
+- Visitors to the live site are real people. The War Room page shows the simulated seed size next to the real-visitor count.
 - Before launch I seeded the experiment with **300 simulated visitors** (ids start with `sim_`) using
   `scripts/simulate.mjs`, so the dashboard was not empty. They run through the real SDK but use *assumed*
   conversion rates, so they say nothing about real behaviour. Real traffic is what decides the result.
