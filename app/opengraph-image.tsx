@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Toggle War: Kind or savage? A live Flagsmith A/B test of AI code reviewers";
+export const alt = "Toggle War: Roast My Code. Kind or savage? A live Flagsmith A/B test of AI code reviewers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default function Image() {
               <circle cx="28" cy="11.5" r="3.2" fill="#fff4c2" />
             </g>
           </svg>
-          <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: 8, color: "#d9c98a" }}>TOGGLE WAR</div>
+          <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: 8, color: "#d9c98a" }}>TOGGLE WAR: ROAST MY CODE</div>
         </div>
         <div style={{ fontSize: 112, fontWeight: 800, marginTop: 36, lineHeight: 1.02 }}>Kind or savage?</div>
         <div style={{ fontSize: 60, fontWeight: 800, color: "#ffd333" }}>The internet decides.</div>

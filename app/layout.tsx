@@ -23,7 +23,12 @@ export const viewport: Viewport = { themeColor: "#0b0903" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable} h-full antialiased`}>
-      <body className="relative min-h-full flex flex-col">{children}</body>
+      <body className="relative min-h-full flex flex-col">
+        <a href="#main" className="sr-only z-50 rounded-lg bg-mentor px-4 py-2 font-semibold text-ink focus:not-sr-only focus:absolute focus:left-3 focus:top-3">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

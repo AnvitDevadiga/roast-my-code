@@ -18,6 +18,10 @@ export function WeMakeDevsLogo({ size = 32 }: { size?: number }) {
   );
 }
 
-export function TechLogo({ name, label }: { name: "vercel" | "nextdotjs" | "github"; label: string }) {
-  return <Image src={`/logos/${name}.svg`} alt={label} width={22} height={22} unoptimized loading="eager" className="opacity-70 transition-opacity hover:opacity-100" />;
+export function TechLogo({ name, label, size = 22 }: { name: "vercel" | "nextdotjs" | "github" | "claude"; label: string; size?: number }) {
+  return <Image src={`/logos/${name}.svg`} alt={label} width={size} height={size} unoptimized loading="eager" />;
+}
+
+export function GroqLogo({ height = 16 }: { height?: number }) {
+  return <Image src="/logos/groq-white.svg" alt="Groq" width={Math.round(height * 2.67)} height={height} unoptimized loading="eager" />;
 }

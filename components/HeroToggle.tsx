@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MentorPod, SavagePod } from "./Pod";
 
 type Side = "mentor" | "savage";
 
@@ -51,10 +52,12 @@ export default function HeroToggle() {
           SAVAGE
         </span>
         <span
-          className="absolute left-1.5 top-1.5 grid h-[72px] w-[72px] place-items-center rounded-full bg-ink text-3xl transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.5,1)]"
+          className="absolute left-1.5 top-1.5 grid h-[72px] w-[72px] place-items-center rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.5,1)]"
           style={{ transform: `translateX(${savage ? 152 : 0}px)` }}
         >
-          {savage ? "🔥" : "🙂"}
+          <span key={side} className="fade-swap grid place-items-center">
+            {savage ? <SavagePod size={58} /> : <MentorPod size={58} />}
+          </span>
         </span>
       </button>
 

@@ -26,19 +26,24 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
+a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-mentor);
+  outline-offset: 2px;
+}
 ::selection {
   background: var(--color-mentor);
   color: #0b0903;
 }
 
-/* Static backdrop: one cheap gradient, nothing animated, no blur or blend modes. */
-.page-glow {
+/* Page-wide night sky: one static fixed layer (gradient + tiled stars). Cheap, nothing animates. */
+.page-sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(900px 480px at 50% -8%, rgba(255, 211, 51, 0.1), transparent 70%),
-    var(--color-ink);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><g fill='%23fff4c2'><circle cx='40' cy='60' r='1.6' opacity='.7'/><circle cx='160' cy='30' r='1.2' opacity='.5'/><circle cx='260' cy='110' r='1.8' opacity='.75'/><circle cx='380' cy='50' r='1.2' opacity='.5'/><circle cx='480' cy='140' r='1.6' opacity='.65'/><circle cx='90' cy='190' r='1.2' opacity='.45'/><circle cx='210' cy='240' r='1.6' opacity='.6'/><circle cx='330' cy='210' r='1.2' opacity='.5'/><circle cx='450' cy='300' r='1.8' opacity='.7'/><circle cx='30' cy='330' r='1.4' opacity='.5'/><circle cx='150' cy='380' r='1.8' opacity='.7'/><circle cx='290' cy='360' r='1.2' opacity='.45'/><circle cx='400' cy='440' r='1.4' opacity='.55'/><circle cx='70' cy='480' r='1.6' opacity='.6'/><circle cx='230' cy='490' r='1.2' opacity='.5'/><circle cx='500' cy='470' r='1.2' opacity='.45'/></g></svg>"),
+    radial-gradient(1000px 520px at 50% -6%, rgba(255, 211, 51, 0.1), transparent 70%),
+    linear-gradient(180deg, #0b0903 0%, #120d03 55%, #1d1504 100%);
 }
 
 /* Flat solid surfaces (no backdrop-filter: that was a major source of lag). */

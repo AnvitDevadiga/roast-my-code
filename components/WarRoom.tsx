@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import CountUp from "./CountUp";
 import TugBar from "./TugBar";
+import LiftInterval from "./LiftInterval";
+import { MentorPod, SavagePod } from "./Pod";
 import type { Variant, War } from "@/lib/results";
 
 type Payload = War | { error: string };
@@ -38,6 +40,7 @@ function Card({ v, side }: { v?: Variant; side: "mentor" | "savage" }) {
   return (
     <div className={`card relative overflow-hidden rounded-2xl p-5`}>
       <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${glow} to-transparent`} />
+      <div className="absolute right-3 top-3">{side === "mentor" ? <MentorPod size={64} /> : <SavagePod size={64} />}</div>
       <div className="relative">
         <div className={`font-display text-xs font-bold uppercase tracking-[0.2em] ${c}`}>{side === "mentor" ? "Team Mentor" : "Team Savage"}</div>
         <div className="mt-2 font-display text-5xl font-bold">
@@ -64,7 +67,6 @@ export default function WarRoom({ initial }: { initial: War | null }) {
   const [msg, setMsg] = useState("");
   const [pass, setPass] = useState("");
   const [shipping, setShipping] = useState(false);
-
   useEffect(() => {
     const load = () =>
       fetch("/api/results")
@@ -114,7 +116,11 @@ export default function WarRoom({ initial }: { initial: War | null }) {
           {!done && <span className="live-dot" />}
           {done ? `Ended${r.decision ? ` · ${r.decision} shipped` : ""}` : "Live"}
         </span>
-        {r.asOf && <span className="text-xs text-zinc-500">updated {new Date(r.asOf).toLocaleTimeString()}</span>}
+        {r.asOf && (
+          <span className="text-xs text-zinc-500">
+            updated <time dateTime={r.asOf} suppressHydrationWarning>{new Date(r.asOf).toLocaleTimeString()}</time>
+          </span>
+        )}
       </div>
 
       <section className="card rise rise-1 rounded-3xl p-6 sm:p-8">
@@ -129,6 +135,9 @@ export default function WarRoom({ initial }: { initial: War | null }) {
       <section className={`card rise rise-3 rounded-2xl p-6 ${v.tone === "savage" ? "ring-1 ring-savage/40" : v.tone === "mentor" ? "ring-1 ring-mentor/40" : ""}`}>
         <h2 className="font-display text-xl font-bold">{v.title}</h2>
         <p className="mt-2 leading-relaxed text-zinc-300">{v.body}</p>
+        {savage?.lift !== undefined && savage.ciLow !== undefined && savage.ciHigh !== undefined && (
+          <LiftInterval lift={savage.lift} low={savage.ciLow} high={savage.ciHigh} />
+        )}
         {savage?.lift !== undefined && (
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
             <div className="rounded-xl bg-white/5 p-3">
