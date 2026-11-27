@@ -109,8 +109,8 @@ export default function Arena() {
 
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <div className="glass overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 bg-black/20 px-4 py-2.5">
+      <div className="card overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between border-b border-white/10 bg-black/30 px-4 py-2.5">
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
             <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -145,7 +145,7 @@ export default function Arena() {
           className="block w-full resize-y bg-transparent px-4 py-3 font-mono text-[13px] leading-relaxed text-zinc-100 outline-none placeholder:text-zinc-600"
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/20 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/30 px-4 py-3">
           <span className="text-xs text-zinc-500">Free · no signup · takes ~2 seconds</span>
           <button
             onClick={review}
@@ -158,8 +158,8 @@ export default function Arena() {
       </div>
 
       {showVerdict && (
-        <section ref={verdict} aria-live="polite" className="glass rise mt-5 overflow-hidden rounded-2xl">
-          <div className="flex items-center justify-between border-b border-white/10 bg-black/20 px-4 py-2.5">
+        <section ref={verdict} aria-live="polite" className="card rise mt-5 overflow-hidden rounded-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 bg-black/30 px-4 py-2.5">
             <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">The verdict</span>
             {busy && <span className="text-xs text-zinc-500">reviewing…</span>}
           </div>

@@ -38,7 +38,7 @@ export default function ResultsPage() {
       <Nav active="war" />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-10">
         <h1 className="rise font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          The <span className="text-gradient-war">War Room</span>
+          The <span className="text-gold">War Room</span>
         </h1>
         <p className="rise rise-1 mb-8 mt-3 max-w-xl text-zinc-400">
           A live Flagsmith experiment. Does a kind mentor or a savage roast get its code review copied more often?

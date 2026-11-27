@@ -34,9 +34,9 @@ function verdict(s?: Variant, c?: Variant) {
 
 function Card({ v, side }: { v?: Variant; side: "mentor" | "savage" }) {
   const c = side === "mentor" ? "text-mentor" : "text-savage";
-  const glow = side === "mentor" ? "from-mentor/15" : "from-savage/15";
+  const glow = side === "mentor" ? "from-mentor/10" : "from-savage/10";
   return (
-    <div className={`glass relative overflow-hidden rounded-2xl p-5`}>
+    <div className={`card relative overflow-hidden rounded-2xl p-5`}>
       <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${glow} to-transparent`} />
       <div className="relative">
         <div className={`font-display text-xs font-bold uppercase tracking-[0.2em] ${c}`}>{side === "mentor" ? "Team Mentor" : "Team Savage"}</div>
@@ -94,7 +94,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
 
   if (!r || "error" in r) {
     return (
-      <p role="alert" className="glass rounded-2xl p-6 text-center text-zinc-300">
+      <p role="alert" className="card rounded-2xl p-6 text-center text-zinc-300">
         {r?.error ?? "Results are temporarily unavailable."} Try again in a moment.
       </p>
     );
@@ -117,7 +117,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
         {r.asOf && <span className="text-xs text-zinc-500">updated {new Date(r.asOf).toLocaleTimeString()}</span>}
       </div>
 
-      <section className="glass rise rise-1 rounded-3xl p-6 sm:p-8">
+      <section className="card rise rise-1 rounded-3xl p-6 sm:p-8">
         <TugBar pSavage={savage?.winProbability ?? null} />
       </section>
 
@@ -126,7 +126,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
         <Card v={savage} side="savage" />
       </div>
 
-      <section className={`glass rise rise-3 rounded-2xl p-6 ${v.tone === "savage" ? "ring-1 ring-savage/40" : v.tone === "mentor" ? "ring-1 ring-mentor/40" : ""}`}>
+      <section className={`card rise rise-3 rounded-2xl p-6 ${v.tone === "savage" ? "ring-1 ring-savage/40" : v.tone === "mentor" ? "ring-1 ring-mentor/40" : ""}`}>
         <h2 className="font-display text-xl font-bold">{v.title}</h2>
         <p className="mt-2 leading-relaxed text-zinc-300">{v.body}</p>
         {savage?.lift !== undefined && (
@@ -147,7 +147,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
         )}
       </section>
 
-      <section className="glass rise rise-4 rounded-2xl p-6">
+      <section className="card rise rise-4 rounded-2xl p-6">
         <h2 className="font-display text-lg font-bold">Where this data comes from</h2>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">
           <b className="text-zinc-200">{total}</b> visitors are enrolled so far. <b className="text-zinc-200">{r.seedUsers}</b> of them are a{" "}
@@ -156,7 +156,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
         </p>
       </section>
 
-      <section className="glass rounded-2xl p-6">
+      <section className="card rounded-2xl p-6">
         <h2 className="font-display text-lg font-bold">How the war works</h2>
         <ol className="mt-3 grid gap-3 text-sm text-zinc-400 sm:grid-cols-2">
           <li><b className="text-zinc-200">1 · The flag.</b> A multivariate Flagsmith flag whose value is the reviewer&apos;s system prompt.</li>
@@ -167,7 +167,7 @@ export default function WarRoom({ initial }: { initial: War | null }) {
       </section>
 
       {!done && (
-        <details className="glass rounded-2xl p-5 text-sm">
+        <details className="card rounded-2xl p-5 text-sm">
           <summary className="cursor-pointer select-none text-zinc-400 hover:text-white">Owner controls</summary>
           <form
             className="mt-4 flex flex-col gap-3"

@@ -32,7 +32,7 @@ export default function BattleCounter() {
   return (
     <Link
       href="/results"
-      className="glass rise group mx-auto mt-8 flex w-fit items-center gap-3 rounded-full px-5 py-2.5 text-sm text-zinc-300 transition hover:-translate-y-0.5 hover:border-white/30"
+      className="card rise group mx-auto mt-8 flex w-fit items-center gap-3 rounded-full px-5 py-2.5 text-sm text-zinc-300 transition hover:-translate-y-0.5 hover:border-white/30"
     >
       <span className="live-dot" />
       {real >= 10 ? (
