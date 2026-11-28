@@ -27,6 +27,17 @@ The system prompt *is* the feature flag. The winner ships with no redeploy.
 
 ---
 
+## 🎬 Demo video (1:16)
+
+<div align="center">
+<a href="https://www.youtube.com/watch?v=11Xd7q3i4E4">
+  <img src="https://img.youtube.com/vi/11Xd7q3i4E4/maxresdefault.jpg" alt="Watch the Roast My Code demo on YouTube" width="70%" />
+</a>
+<br /><sub>▶ <a href="https://www.youtube.com/watch?v=11Xd7q3i4E4">Watch on YouTube</a></sub>
+</div>
+
+---
+
 ## ⚔️ The idea
 
 Teams ship prompt changes on a hunch: *"it felt better on three examples."* **Toggle War treats a prompt like any other feature**: put it behind a flag, split the traffic, define success up front, and let a stats engine pick the winner.
